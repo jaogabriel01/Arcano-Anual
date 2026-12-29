@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Olho místico dentro de um círculo ornamentado -->
+  <circle cx="32" cy="32" r="31" fill="#14080b"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a45c" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#c9a45c" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+  <path d="M32 9l2.5 6.5L32 19l-2.5-3.5zM32 55l-2.5-6.5L32 45l2.5 3.5z" fill="#c9a45c"/>
+  <path d="M11 32Q32 12 53 32Q32 52 11 32Z" fill="#4a0d18" stroke="#c9a45c" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="8" fill="#c01a29" stroke="#eadfc6" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="3" fill="#0d0709"/>
+</svg>

@@ -1,0 +1,252 @@
+/* =====================================================================
+   Arcano Anual — estética gótica vitoriana. Mobile primeiro.
+   ===================================================================== */
+:root {
+  --noite: #0d0709;
+  --painel: #170a0e;
+  --vinho: #4a0d18;
+  --sangue: #a3121f;
+  --sangue-vivo: #c01a29;
+  --ouro: #c9a45c;
+  --ouro-fosco: #8c6f3d;
+  --osso: #eadfc6;
+  --osso-fraco: #bfae93;
+  --titulo: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --ornado: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --corpo: 'EB Garamond', Garamond, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--osso);
+  font: 1.1875rem/1.65 var(--corpo);
+  background:
+    radial-gradient(ellipse at 50% -10%, #4a0d18 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #2a070d 0%, transparent 55%),
+    var(--noite);
+}
+
+/* Textura sutil: trama diagonal + vinheta */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(201,164,92,.035) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(201,164,92,.035) 0 1px, transparent 1px 14px),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.7) 100%);
+}
+
+/* ---------- Névoa e brasas ---------- */
+.nevoa, #brasas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.nevoa { overflow: hidden; }
+.nevoa span {
+  position: absolute;
+  width: 120vmax; height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(190,160,165,.09), transparent);
+  animation: deriva 38s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.nevoa span:nth-child(1) { left: -60vmax; bottom: -30vmax; }
+.nevoa span:nth-child(2) { right: -70vmax; top: 10%; animation-duration: 52s; animation-delay: -20s; }
+.nevoa span:nth-child(3) { left: -30vmax; top: -35vmax; animation-duration: 45s; animation-delay: -9s; }
+@keyframes deriva { to { transform: translate3d(22vmax, -6vmax, 0) scale(1.15); } }
+
+/* ---------- Estrutura ---------- */
+.pagina {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.topo { text-align: center; margin-bottom: 1.75rem; }
+.selo { filter: drop-shadow(0 0 14px rgba(192,26,41,.55)); }
+.sobretitulo {
+  margin: .5rem 0 0;
+  font-family: var(--titulo);
+  font-size: .8125rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+h1 {
+  margin: .25rem 0 .5rem;
+  font: 700 clamp(2rem, 10vw, 4rem)/1.1 var(--ornado);
+  color: var(--osso);
+  text-shadow: 0 0 24px rgba(163,18,31,.8), 0 2px 0 #000;
+}
+h1 span { display: block; color: var(--ouro); letter-spacing: .08em; }
+.chamada { margin: 0 auto; max-width: 26rem; font-style: italic; color: var(--osso-fraco); }
+
+/* ---------- Moldura ornamentada ---------- */
+.quadro {
+  position: relative;
+  padding: 1.75rem 1.25rem;
+  background: linear-gradient(180deg, rgba(40,12,18,.94), rgba(16,7,10,.96));
+  border: 1px solid var(--ouro-fosco);
+  box-shadow: 0 0 0 4px var(--noite), 0 0 0 5px rgba(140,111,61,.55), 0 18px 40px rgba(0,0,0,.6);
+}
+.quadro::before, .quadro::after {
+  content: '✦';
+  position: absolute; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 .6rem;
+  line-height: 1;
+  color: var(--ouro);
+  background: var(--painel);
+}
+.quadro::before { top: -2px; }
+.quadro::after { top: calc(100% + 2px); }
+
+/* ---------- Formulário ---------- */
+#formulario { max-width: 26rem; margin: 0 auto; text-align: center; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { width: 100%; margin-bottom: .75rem; font: 600 1.125rem var(--titulo); letter-spacing: .08em; color: var(--ouro); }
+.campos { display: flex; justify-content: center; align-items: flex-end; gap: .75rem; }
+.campo { display: flex; flex-direction: column; gap: .35rem; }
+label { font-size: 1rem; color: var(--osso-fraco); }
+.barra { font-size: 2rem; line-height: 3.5rem; color: var(--ouro-fosco); }
+input {
+  width: 6rem; height: 3.5rem;
+  text-align: center;
+  font: 600 1.6rem var(--titulo);
+  color: var(--osso);
+  background: #080405;
+  border: 1px solid var(--ouro-fosco);
+  border-radius: 2px;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.8);
+  transition: border-color .2s, box-shadow .2s;
+}
+input::placeholder { color: #6d5d4c; }
+input:focus { outline: 2px solid var(--ouro); outline-offset: 2px; }
+input[aria-invalid="true"] { border-color: #ff5a67; box-shadow: 0 0 0 2px rgba(255,90,103,.35); }
+.erro { min-height: 1.6em; margin: .6rem 0; font-size: 1.05rem; color: #ff8a93; }
+
+button {
+  min-height: 3.25rem;
+  padding: .75rem 1.5rem;
+  font: 700 1rem var(--titulo);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #fbeed0;
+  background: linear-gradient(180deg, var(--sangue-vivo), var(--vinho));
+  border: 1px solid var(--ouro);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.55);
+  transition: transform .15s, box-shadow .25s, filter .25s;
+}
+button:hover { filter: brightness(1.15); box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), 0 0 22px rgba(192,26,41,.6); }
+button:active { transform: translateY(2px); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+#formulario button { width: 100%; }
+button.secundario { display: block; margin: 1.5rem auto 0; background: transparent; }
+.nota { margin: 1rem 0 0; font-size: .95rem; font-style: italic; color: var(--osso-fraco); }
+
+/* ---------- Carta e virada ---------- */
+.resultado { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.mesa { display: flex; justify-content: center; perspective: 1200px; padding-bottom: 2.25rem; }
+.carta { width: min(72vw, 17.5rem); aspect-ratio: 200 / 340; }
+.carta-miolo {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(.3,.7,.2,1);
+}
+.carta.virada .carta-miolo { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  border-radius: 6%/3.5%;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 20px 45px rgba(0,0,0,.75), 0 0 30px rgba(163,18,31,.35);
+}
+.face svg { display: block; width: 100%; height: 100%; }
+.frente { transform: rotateY(180deg); }
+
+/* ---------- Texto ---------- */
+.leitura { max-width: 42rem; margin: 0 auto; overflow-wrap: break-word; }
+.leitura > header { text-align: center; }
+h2 {
+  margin: .25rem 0;
+  font: 700 clamp(1.75rem, 8vw, 2.75rem)/1.2 var(--ornado);
+  color: var(--ouro);
+}
+h2:focus { outline: none; }
+.subtitulo { margin: 0; font-style: italic; font-size: 1.3rem; }
+.palavras { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+.palavras li { padding: .1rem .8rem; font-size: 1rem; border: 1px solid var(--ouro-fosco); border-radius: 99px; color: var(--osso-fraco); }
+.conta { margin: 0; font-size: 1rem; color: var(--osso-fraco); }
+.conta strong { color: var(--osso); white-space: nowrap; }
+h3 {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 2rem 0 .75rem;
+  font: 600 1.2rem var(--titulo);
+  letter-spacing: .06em;
+  color: var(--ouro);
+}
+h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ouro-fosco), transparent); }
+#texto p { margin: 0 0 .9rem; }
+#texto ul { margin: 0; padding: 0; list-style: none; }
+#texto li { position: relative; margin-bottom: .6rem; padding-left: 1.6rem; }
+#texto li::before { content: '✧'; position: absolute; left: 0; color: var(--sangue-vivo); }
+.mensagem {
+  margin: .5rem 0 0; padding: 1rem 1.1rem;
+  font-size: 1.3rem; font-style: italic;
+  background: rgba(74,13,24,.45);
+  border-left: 3px solid var(--sangue-vivo);
+}
+.mensagem p { margin: 0 !important; }
+.aviso { margin: 2rem 0 0; font-size: .95rem; text-align: center; color: var(--osso-fraco); }
+
+/* Entrada gradual dos blocos */
+.surgir { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.surgir.visivel { opacity: 1; transform: none; }
+
+/* ---------- Rodapé ---------- */
+footer { margin-top: 3rem; text-align: center; color: var(--osso-fraco); }
+footer p { margin: 0; }
+.ornamento { color: var(--ouro-fosco); letter-spacing: .5em; }
+footer a { display: inline-block; min-height: 2.75rem; padding: .6rem 1rem; color: var(--ouro); }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 40rem) {
+  .pagina { padding: 2.5rem 2rem; }
+  .quadro { padding: 2.25rem 2.5rem; }
+  h1 span { display: inline; }
+  .carta { width: 19rem; }
+}
+
+/* ---------- Desktop: carta fixa ao lado do texto ---------- */
+@media (min-width: 64rem) {
+  .resultado { display: grid; grid-template-columns: 20rem 1fr; gap: 3rem; align-items: start; }
+  .mesa { position: sticky; top: 2rem; padding-bottom: 0; }
+  .carta { width: 20rem; }
+  .leitura { margin: 0; max-width: none; }
+}
+
+/* Telas baixas: não deixar a carta fixa cortada */
+@media (min-width: 64rem) and (max-height: 37rem) {
+  .mesa { position: static; }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .surgir { opacity: 1; transform: none; }
+  #brasas { display: none; }
+  /* Sem virada 3D: mostra direto a frente */
+  .carta.virada .carta-miolo, .carta-miolo { transform: none; }
+  .verso { display: none; }
+  .frente { transform: none; }
+}
