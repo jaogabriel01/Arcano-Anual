@@ -6,7 +6,9 @@ Site de consulta do **arcano anual** no Tarô de Marselha. Informe o dia e o mê
 
 ## Como usar
 
-Baixe o projeto e abra o arquivo `index.html` no navegador.
+Acesse **https://arcano-anual.vercel.app/**
+
+Para rodar localmente, baixe o projeto e abra o arquivo `index.html` no navegador.
 
 ## Como o arcano é calculado
 
@@ -61,11 +63,6 @@ Requer [Node.js](https://nodejs.org). O site em si não precisa dele.
 ```bash
 node testes/testes.js
 ```
-
-## Publicação
-
-- **GitHub Pages:** envie o projeto para um repositório e, em *Settings → Pages*, escolha *Deploy from a branch*, `main`, `/ (root)`.
-- **Netlify Drop:** arraste a pasta do projeto para [app.netlify.com/drop](https://app.netlify.com/drop).
 
 ## Aviso
 
